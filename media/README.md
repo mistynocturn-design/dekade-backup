@@ -14,6 +14,7 @@
 | `checklist/` | 07 페어틀 & 체크리스트 |
 | `twitter/` | 08 월별 타임라인 |
 | `trpg/` | 09 TRPG. 시리즈마다 폴더를 만들어 쓰세요 (예: `trpg/crea-grrr/`). 스탠딩 이미지는 `trpg/standing/` |
+| `music/` | 배경음악(BGM 리모컨)과 TRPG 재생목록에 쓸 mp3·m4a 등. 음악 고르는 창이 이 폴더에서 시작합니다. 파일 하나당 100MB 이하 |
 | `common/` | 여러 곳에서 같이 쓰는 이미지 |
 | `fonts/paperlogy/` | 사이트 서체(Paperlogy-Regular·Medium·SemiBold·Bold `.ttf`). 이미지가 아니라서 선택 창에는 나오지 않습니다 |
 
