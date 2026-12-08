@@ -12,7 +12,7 @@ $files = @(
   "css/lists.css", "css/mobile.css", "css/stamps.css", "css/style.css", "css/trpg.css", "css/trpgedit.css",
   "css/trpgfont.css", "css/trpgseries.css", "css/tweaks.css", "css/wfix.css", "css/writings-tweaks.css",
   "css/writings.css", "js/app.js", "js/bgm.js", "js/bgmmin.js", "js/characters.js", "js/chat.js",
-  "js/chatpager.js", "js/fonts.js", "js/gallery.js", "js/ghpicker.js", "js/intro.js", "js/mobile.js",
+  "js/chatpager.js", "js/fonts.js", "js/gallery.js", "js/ghpicker.js", "js/imgsource.js", "js/intro.js", "js/mobile.js",
   "js/scroll.js", "js/trpg.js", "js/trpgedit.js", "js/trpgparse.js", "js/trpgseries.js", "js/upload.js",
   "js/util.js", "js/wlist.js", "js/writings.js"
 )
