@@ -1,0 +1,7 @@
+/* 작은 보정 모음 */
+
+/* 오너 전용(SECRET) 큰 스탬프: 목록의 작은 스탬프와 같은 빨강 */
+.stamp.owner {
+  color: #a13a3a; border-color: #a13a3a;
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgba(161, 58, 58, .35) 4px 5px);
+}

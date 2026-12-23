@@ -1,0 +1,5 @@
+/* 큰 스탬프(CONFIDENTIAL 아래 범례, 문서 제목 옆)의 SECRET 색: 프레임·글자·빗금 모두 같은 붉은색 */
+.stamp.owner {
+  color: #a13a3a; border-color: #a13a3a;
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgba(161, 58, 58, .38) 4px 5px);
+}

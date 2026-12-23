@@ -1,0 +1,2 @@
+/* 인물 프로필: 사진과 퀵 정보 사이 간격 */
+.char-portrait-card .char-facts, .char-facts { margin-top: 1.3rem !important; }

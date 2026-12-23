@@ -1,0 +1,35 @@
+/* 좁은 화면 보강: 분류 메뉴와 BGM 리모컨. 가장 마지막에 불러온다. */
+.tabs-toggle { display: none; }
+
+@media (max-width: 840px) {
+  .tabs { display: block; overflow: visible; padding: 0 6px; margin-bottom: 6px; }
+  .tabs-toggle {
+    display: flex; align-items: center; gap: .8rem; width: 100%; padding: .78rem 1rem; border: 0; border-radius: 8px;
+    background: #1c1c1c; color: #d9d5cb; font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .tabs-toggle span { color: #8d897f; }
+  .tabs-toggle b { flex: 1; text-align: left; font-weight: 500; color: #fff; }
+  .tabs-toggle i { font-style: normal; transition: transform .2s; }
+  .tabs.open .tabs-toggle i { transform: rotate(180deg); }
+  .tabs .tab { display: none; }
+  .tabs.open { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .tabs.open .tabs-toggle { grid-column: 1 / -1; }
+  .tabs.open .tab { display: flex; justify-content: space-between; margin: 0; padding: .8rem .9rem; border: 0; border-radius: 6px; }
+  .tabs.open .tab.active { margin-top: 0; padding-bottom: .8rem; }
+}
+
+/* 휴대폰: 리모컨은 평소 한 줄짜리 작은 막대. + 를 누르면 전체 카드가 펼쳐진다. */
+@media (max-width: 640px) {
+  body.has-bgm { padding-bottom: 76px; }
+  .bgm:has(.bgm-toggle[aria-expanded="false"]) .bgm-card {
+    display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 8px; border-radius: 14px;
+  }
+  .bgm:has(.bgm-toggle[aria-expanded="false"]) .bgm-prog { display: none; }
+  .bgm:has(.bgm-toggle[aria-expanded="false"]) .bgm-ctl { order: -1; display: block; }
+  .bgm:has(.bgm-toggle[aria-expanded="false"]) .bgm-ctl > :not(.bgm-play) { display: none; }
+  .bgm:has(.bgm-toggle[aria-expanded="false"]) .bgm-play { width: 40px; height: 40px; }
+  .bgm:has(.bgm-toggle[aria-expanded="false"]) .bgm-head { flex: 1; min-width: 0; align-items: center; }
+  .bgm:has(.bgm-toggle[aria-expanded="false"]) .bgm-kick { display: none; }
+  .bgm:has(.bgm-toggle[aria-expanded="false"]) .bgm-title { font-size: .86rem; }
+}

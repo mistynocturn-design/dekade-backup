@@ -1,0 +1,6 @@
+/* 시리즈 표시를 조용하게: 목록에서는 번호 칸 아래 작은 [S], 글 보기에서는 검은 띠 없이 작은 글씨 */
+.w-gtag { display: none; }
+.w-group .no { flex-direction: column; align-items: flex-start; justify-content: center; gap: .4rem; }
+.w-group .no::after { content: "[S]"; font-family: var(--mono); font-size: .58rem; letter-spacing: .06em; line-height: 1; color: var(--mute); }
+.w-group.open .no::after { color: var(--ink); }
+.w-seriestag b { padding: 0; background: none; color: var(--mute); font-size: .62rem; }

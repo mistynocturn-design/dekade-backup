@@ -1,0 +1,88 @@
+/* World 문서 4종 (개요·연표·설정 문서·AU/IF 카드). char.css 의 .char / .ie 양식을 그대로 쓴다.
+   원칙: 칸 주위의 검은 테두리는 쓰지 않는다. 구분은 옅은 바탕·그림자·검은 띠 제목으로만 한다. */
+
+.world-doc { padding-bottom: 2rem; }
+.wd-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.wd-empty { margin: .3rem 0 1rem; font-family: var(--f-body); color: #a29e94; font-size: .88rem; }
+.wd-hint { margin: 0 0 1rem; font-family: var(--f-ui); font-size: .78rem; color: var(--soft); }
+
+/* 띠 제목 줄: 제목 + 오른쪽 ↑↓× */
+.wd-bandrow { display: flex; align-items: center; gap: .5rem; margin: 1.5rem 0 .55rem; }
+.wd-bandrow .char-section-title { flex: 1; min-width: 0; margin: 0; }
+.wd-lab { font-family: var(--f-head); opacity: .7; margin-right: .5rem; }
+.is-editing .wd-bandrow .char-section-title { display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
+.is-editing .wd-bandrow .char-section-title .ie { flex: 1 1 8rem; min-width: 0; }
+.is-editing .wd-bandrow .char-section-title .wd-lab { flex: 0 1 11rem; margin: 0; }
+
+/* ↑ ↓ × : 평소엔 흐리게, 줄에 마우스를 올리면 또렷하게 */
+.wd-tools { display: inline-flex; gap: .05rem; flex: none; opacity: .35; transition: opacity .12s; }
+.wd-item:hover .wd-tools, .wd-bandrow:hover .wd-tools, .wd-tools:focus-within { opacity: 1; }
+.wd-tools button { border: 0; background: none; padding: .15rem .4rem; font-family: var(--f-ui); font-size: .8rem; color: var(--ink); cursor: pointer; }
+.wd-tools button:hover:not([disabled]) { background: var(--ink); color: var(--paper); }
+.wd-tools button[disabled] { opacity: .25; cursor: default; }
+.wd-tools .del { color: #a13a3a; }
+.wd-tools .del:hover { background: #a13a3a !important; color: #fff !important; }
+@media (hover: none) { .wd-tools { opacity: .85; } }
+
+.wd-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: start; }
+.wd-main { min-width: 0; }
+
+/* 개요 */
+.wd-hero { margin: 0 0 .6rem; }
+.wd-genre { font-family: var(--f-head); font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: var(--soft); }
+.wd-genre .ie { font-family: var(--f-head); letter-spacing: .3em; text-transform: uppercase; }
+.wd-tagline { margin: .45rem 0 0; font-family: var(--f-body); font-size: 1.08rem; font-weight: 600; line-height: 1.7; }
+.wd-overview .prose, .wd-alternates .prose { font-family: var(--f-body); }
+.wd-edit-body { margin-bottom: .4rem; }
+
+/* 연표: 수정 화면에서 날짜·제목 칸 */
+.wd-chronicle .char-timeline-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.wd-chronicle .char-timeline-item time { display: block; }
+.wd-chronicle .char-timeline-item h3 .ie, .wd-chronicle .char-timeline-item p .ie { font-weight: inherit; }
+.wd-chronicle .char-timeline-item p { white-space: normal; }
+
+/* 설정 문서 */
+.wd-entry { padding: .55rem .1rem; border-bottom: 1px dotted rgba(14, 14, 14, .24); }
+.wd-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; }
+.wd-name { font-family: var(--f-body); font-size: 1rem; font-weight: 700; }
+.wd-tag, .wd-tag .ie { font-family: var(--f-head); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+.wd-tag .ie { width: 9rem; }
+.wd-entry .wd-pre, .wd-entry textarea { margin-top: .15rem; font-family: var(--f-body); font-size: .93rem; line-height: 1.8; }
+
+/* AU / IF 카드 */
+.wd-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; }
+.wd-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; text-align: left; border: 0; border-radius: 0; cursor: pointer;
+  padding: 1rem 1.1rem 1.05rem; background: #fbfaf6; color: var(--ink); font-family: var(--f-body);
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .1); transition: transform .15s, box-shadow .15s;
+}
+.wd-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .55), 0 1px 2px rgba(0, 0, 0, .12); }
+.wd-id, .wd-id .ie { font-family: var(--f-head); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); }
+.wd-id .ie { width: 6rem; }
+.wd-ctitle { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1.35; }
+.wd-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.wd-chip { font-family: var(--f-head); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; padding: .12rem .55rem; background: var(--ink); color: var(--paper); }
+.wd-cblurb { font-size: .86rem; line-height: 1.7; color: #3d3b36; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.wd-tags { display: flex; flex-wrap: wrap; gap: .1rem .6rem; font-size: .76rem; color: var(--soft); }
+.wd-open { margin-top: auto; padding-top: .3rem; font-family: var(--f-head); font-size: .68rem; letter-spacing: .2em; color: var(--ink); }
+
+/* 카드 상세 */
+.wd-back { border: 0; background: none; padding: 0; margin: 0 0 1rem; font-family: var(--f-head); font-size: .72rem; letter-spacing: .2em; color: var(--soft); cursor: pointer; }
+.wd-back:hover { color: var(--ink); }
+.wd-dtitle { margin: .3rem 0 .6rem; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; line-height: 1.35; }
+.wd-blurb { margin: .8rem 0; font-family: var(--f-body); font-size: 1rem; line-height: 1.85; }
+.wd-meta { margin: .4rem 0; font-family: var(--f-body); font-size: .9rem; }
+.wd-meta b { margin-right: .7rem; font-family: var(--f-label); font-size: .78rem; }
+.wd-alternates .wd-tags { margin: .5rem 0 1.2rem; }
+
+/* 카드 수정 칸 */
+.wd-cardedit { margin: 0 0 1rem; padding: .8rem 1rem; background: rgba(14, 14, 14, .04); }
+.wd-cardedit .wd-main { display: grid; gap: .3rem; }
+.wd-cardedit .wd-line .ie { flex: 1 1 10rem; }
+.wd-cardedit .wd-line .wd-id { flex: none; }
+.wd-cardedit .wd-name { font-size: 1.05rem; }
+
+@media (max-width: 840px) {
+  .wd-cards { grid-template-columns: 1fr; }
+  .wd-tools { opacity: .85; }
+}

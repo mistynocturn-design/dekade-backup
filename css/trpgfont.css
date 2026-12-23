@@ -1,0 +1,22 @@
+/* 세션 로그와 Archive 대화는 시스템 기본 서체로 (단추는 그대로 Paperlogy) */
+.tv {
+  --tvfont: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: var(--tvfont);
+}
+.tv button, .tv .btn, .tv .tv-search, .tv .tv-pick {
+  font-family: "Paperlogy", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+.chat-bubble, .ce-edit-text, .ce-text {
+  font-family: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+/* 장면 음악: 아래 막대 없이 위 도구줄의 ♪ 단추 하나로 */
+.tv .tv-replay { bottom: 0; }
+.tv .tv-bgmbtn.on { color: #e6c566; }
+.tv .tv-bgmpop { min-width: 15.5rem; padding: .7rem .8rem; display: grid; gap: .6rem; }
+.tv .tv-bgmpop .tv-bgm-row { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.tv .tv-bgmpop .tv-track { flex: 1; min-width: 0; }
+.tv .tv-bgmpop .tv-pick { max-width: none; width: 100%; }
+.tv .tv-bgmpop .tv-vol { width: 100%; }
+.tv .tv-bgmpop .tv-modes { width: 100%; }
+.tv .tv-bgmpop .tv-mode { flex: 1; }

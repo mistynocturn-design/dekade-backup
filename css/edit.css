@@ -1,0 +1,98 @@
+/* 책갈피(리본) 버튼, 수정 막대, 공용 보강. style.css 뒤에 불러온다.
+   원칙: 칸 주위의 검은 테두리는 쓰지 않는다. 쓰더라도 아주 옅게만. */
+
+:root {
+  --f-ui: "Paperlogy", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --hair: rgba(14, 14, 14, .16);
+}
+
+/* ───────── 버튼: 책갈피 (모두 페이퍼로지) ───────── */
+.btn, .tool, .badge, .mini, .modal .close {
+  font-family: var(--f-ui); font-weight: 600; letter-spacing: .02em; text-transform: none;
+}
+.btn, .tool {
+  --notch: 9px;
+  position: relative; border: 0; border-radius: 0; cursor: pointer; text-decoration: none; white-space: nowrap;
+  font-size: .8rem; padding: .55rem 1.6rem .55rem 1.05rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--notch)) 50%, 100% 100%, 0 100%);
+  transition: background .15s, color .15s;
+}
+.btn::after, .tool::after {
+  content: ""; position: absolute; pointer-events: none; opacity: .3;
+  inset: 3px calc(var(--notch) + 3px) 3px 3px; border: 1px dashed currentColor;
+}
+/* 되돌아가는 버튼(닫기)은 반대쪽을 향한다 */
+.btn.back {
+  padding: .55rem 1.05rem .55rem 1.6rem;
+  clip-path: polygon(var(--notch) 0, 100% 0, 100% 100%, var(--notch) 100%, 0 50%);
+}
+.btn.back::after { inset: 3px 3px 3px calc(var(--notch) + 3px); }
+
+.btn { background: var(--ink); color: var(--paper); }
+.btn:hover { background: #3a3a3a; }
+.btn.ghost { background: var(--paper-shade); color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+.btn.danger { background: #c9c4b9; color: #000; }
+.btn.danger:hover { background: #000; color: var(--paper); }
+.btn.small { padding: .4rem 1.35rem .4rem .85rem; font-size: .74rem; }
+.btn[disabled] { opacity: .5; cursor: wait; }
+
+.tool { background: #272727; color: #d9d5cb; border: 0; padding: .45rem 1.45rem .45rem .9rem; font-size: .76rem; }
+.tool:hover { background: #e8e5dc; color: var(--ink); }
+.tool.on { background: var(--paper); color: var(--ink); }
+.badge { font-size: .68rem; }
+.owner-actions { margin: 0 0 1.2rem; }
+
+/* ───────── 수정 막대 ───────── */
+.editbar {
+  position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  margin: -2rem -2rem 1.2rem; padding: .7rem 2rem; background: var(--ink); color: var(--paper); box-shadow: 0 4px 14px #0006;
+}
+.editbar .editbar-label { flex: 1; min-width: 10rem; font-family: var(--f-ui); font-size: .74rem; color: #b9b5ab; }
+.editbar .editbar-label b { color: var(--paper); font-weight: 600; }
+.editbar .state { font-family: var(--f-ui); font-size: .72rem; color: #8d897f; margin-right: .4rem; }
+.editbar .state.dirty { color: #f0d9a0; }
+.editbar .btn { background: var(--paper); color: var(--ink); }
+.editbar .btn:hover { background: #fff; }
+.editbar .btn.ghost { background: #2c2c2c; color: var(--paper); }
+.editbar .btn.ghost:hover { background: #4a4a4a; }
+.editbar .btn.danger { background: #2c2c2c; color: #e7a3a3; }
+
+.draft-note {
+  display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; margin: 0 0 1rem; padding: .55rem .8rem;
+  background: rgba(240, 217, 160, .35); font-family: var(--f-ui); font-size: .8rem;
+}
+.draft-note span { flex: 1; min-width: 12rem; }
+.draft-note button { border: 0; background: none; padding: 0; font-family: var(--f-ui); font-size: .8rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.docset { padding: .7rem .9rem .2rem; margin: .4rem 0 1.2rem; border: 0; background: rgba(14, 14, 14, .04); font-family: var(--f-ui); }
+.docset label { font-family: var(--f-ui); font-size: .72rem; letter-spacing: 0; color: var(--mute); }
+.docset .grid2 { align-items: start; }
+.docset input[type=text], .docset input[type=password], .docset input[type=number] { font-family: var(--f-body, var(--f-ui)); }
+.docset-summary { margin: 0 0 .6rem; }
+.docset-summary .ie { font-size: .95rem; }
+.mini { background: transparent; border: 0; padding: .2rem .5rem; font-size: .7rem; color: var(--ink); line-height: 1.2; cursor: pointer; }
+.mini[disabled] { opacity: .3; cursor: default; }
+
+/* ───────── 알림 ───────── */
+.toast { font-family: var(--f-ui); letter-spacing: 0; }
+.toast button { margin-left: .9rem; background: none; border: 0; padding: 0; color: inherit; font-family: var(--f-ui); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ───────── 일반 문서 · 대화상자의 칸: 검은 테두리 대신 옅은 선 ───────── */
+.editor input[type=text], .editor input[type=password], .editor input[type=number], .editor select, .editor textarea, .sheet-form input,
+.modal input[type=password], .modal input[type=text] { border: 1px solid var(--hair); }
+.editor input:focus, .editor select:focus, .editor textarea:focus, .modal input:focus { outline: 2px solid rgba(14, 14, 14, .35); outline-offset: 0; }
+.editor label, .radios label { font-family: var(--f-ui); letter-spacing: 0; }
+.radios label { border: 1px solid var(--hair); }
+.gate { border: 1px dashed var(--hair); }
+.field-row input { border: 1px solid var(--hair) !important; }
+
+/* 옛 방식의 정보 상자(다른 메뉴): 검은 띠 제목은 두고 바깥 테두리만 옅게 */
+.sheet { border: 1px solid var(--hair); background: none; }
+.sheet h3 { font-family: var(--type); letter-spacing: .26em; }
+.sheet dt { font-family: var(--f-ui); font-size: .8rem; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+
+@media (max-width: 840px) {
+  .page-right { overflow: visible; }
+  .editbar { margin: -1.4rem -1.1rem 1rem; padding: .6rem 1.1rem; }
+}

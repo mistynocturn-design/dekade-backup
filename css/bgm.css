@@ -1,0 +1,138 @@
+/* BGM 리모컨: 종이색 둥근 카드. 테두리 없이 옅은 그림자만 쓴다. */
+.bgm {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40; width: min(318px, calc(100vw - 24px));
+  font-family: var(--f-ui, "Paperlogy", sans-serif); color: #17161a; -webkit-user-select: none; user-select: none;
+}
+.bgm.away { display: none; }
+.bgm-yt { position: fixed; left: -9999px; top: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; }
+.bgm-card {
+  padding: 14px 16px 12px; border-radius: 16px; background-color: var(--paper, #ece9e2); background-image: var(--noise-paper);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 36px -12px rgba(0, 0, 0, .65);
+}
+
+.bgm-head { display: flex; align-items: flex-start; gap: .6rem; }
+.bgm-info { flex: 1; min-width: 0; }
+.bgm-kick { display: flex; align-items: center; gap: .55rem; margin-bottom: .3rem; }
+.bgm-kicker { font-family: var(--type, "Special Elite", monospace); font-size: .6rem; letter-spacing: .26em; color: #77736a; }
+.bgm-title { font-weight: 700; font-size: .98rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bgm-sub { font-size: .72rem; color: #77736a; margin-top: .1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1em; }
+.bgm-toggle {
+  flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #17161a;
+  display: grid; place-items: center; transition: background .15s;
+}
+.bgm-toggle:hover { background: rgba(23, 22, 26, .08); }
+.bgm-toggle svg { width: 16px; height: 16px; }
+
+/* 이퀄라이저: 재생 중에만 움직인다 */
+.bgm-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.bgm-eq i { display: block; width: 2px; height: 3px; background: #17161a; border-radius: 1px; opacity: .35; }
+.bgm.playing .bgm-eq i { opacity: 1; animation: bgm-eq .9s ease-in-out infinite; }
+.bgm.playing .bgm-eq i:nth-child(2) { animation-delay: -.3s; }
+.bgm.playing .bgm-eq i:nth-child(3) { animation-delay: -.6s; }
+.bgm.playing .bgm-eq i:nth-child(4) { animation-delay: -.15s; }
+@keyframes bgm-eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+
+/* 진행 막대 */
+.bgm-prog { display: grid; grid-template-columns: 2.1rem 1fr 2.1rem; align-items: center; gap: .5rem; margin: .7rem 0 .5rem; }
+.bgm-time { font-family: var(--mono, monospace); font-size: .6rem; color: #77736a; }
+.bgm-time:last-child { text-align: right; }
+.bgm-seek {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 4px; margin: 0; border-radius: 2px; cursor: pointer;
+  background: linear-gradient(to right, #17161a var(--p, 0%), rgba(23, 22, 26, .16) var(--p, 0%));
+}
+.bgm-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%; background: #17161a; border: 0; transition: transform .12s; }
+.bgm-seek::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: #17161a; border: 0; }
+.bgm-seek::-moz-range-track { background: transparent; }
+.bgm-seek:hover::-webkit-slider-thumb { transform: scale(1.25); }
+.bgm-seek:focus-visible { outline: 2px solid rgba(23, 22, 26, .4); outline-offset: 3px; }
+
+/* 조작 버튼 */
+.bgm-ctl { display: flex; align-items: center; justify-content: space-between; }
+.bgm-b {
+  position: relative; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #17161a;
+  display: grid; place-items: center; opacity: .4; transition: opacity .15s, background .15s;
+}
+.bgm-b:hover { opacity: .85; background: rgba(23, 22, 26, .06); }
+.bgm-b svg { width: 18px; height: 18px; }
+.bgm-b.on { opacity: 1; }
+.bgm-b.on::before { content: ""; position: absolute; bottom: 1px; left: 50%; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: #17161a; }
+.bgm-ctl .bgm-b:nth-child(2), .bgm-ctl .bgm-b:nth-child(4) { opacity: .85; }
+.bgm-ctl .bgm-b:nth-child(2):hover, .bgm-ctl .bgm-b:nth-child(4):hover { opacity: 1; }
+.bgm-repeat.one::after {
+  content: "1"; position: absolute; top: 6px; left: 50%; margin-left: -2.5px; font-size: .5rem; font-weight: 800; line-height: 1; font-family: var(--f-ui, sans-serif);
+}
+.bgm-play {
+  width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #17161a; color: var(--paper, #ece9e2);
+  display: grid; place-items: center; box-shadow: 0 4px 10px -3px rgba(0, 0, 0, .55); transition: transform .12s;
+}
+.bgm-play:hover { transform: scale(1.06); }
+.bgm-play:active { transform: scale(.96); }
+.bgm-play[disabled] { opacity: .4; cursor: default; transform: none; }
+.bgm-play svg { width: 20px; height: 20px; }
+.bgm-play .ico, .bgm-b .ico, .bgm-toggle .ico { display: contents; }
+
+.bgm-volbox { position: relative; display: inline-flex; }
+.bgm-vol-pop {
+  position: absolute; right: -4px; bottom: 40px; width: 128px; padding: .7rem .8rem; border-radius: 10px;
+  background: var(--paper, #ece9e2); box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 10px 22px -8px rgba(0, 0, 0, .55);
+}
+
+/* 재생목록: 위로 펼쳐진다 */
+.bgm-listwrap { margin: 0 0 .8rem; padding-bottom: .5rem; border-bottom: 1px solid rgba(23, 22, 26, .1); }
+.bgm-list { list-style: none; margin: 0; padding: 0; max-height: min(40vh, 300px); overflow-y: auto; scrollbar-width: thin; }
+.bgm-row { position: relative; display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); align-items: center; gap: .4rem; padding: .42rem .2rem; border-radius: 6px; cursor: pointer; }
+.bgm-row:hover { background: rgba(23, 22, 26, .045); }
+.bgm-row.active .bgm-tt { font-weight: 700; }
+.bgm-row.bad { opacity: .4; }
+.bgm-no { position: relative; width: 1.7rem; height: 1.4rem; padding: 0; border: 0; background: transparent; color: #8a867c; display: grid; place-items: center; }
+.bgm-no b { font-family: var(--mono, monospace); font-weight: 400; font-size: .62rem; }
+.bgm-no .bgm-eq.mini { position: absolute; display: none; height: 9px; }
+.bgm-row.active .bgm-no b { display: none; }
+.bgm-row.active .bgm-no .bgm-eq.mini { display: inline-flex; }
+.bgm-eq.mini i { width: 2px; }
+.bgm:not(.playing) .bgm-eq.mini i { height: 4px; animation: none; opacity: .5; }
+.bgm-t { min-width: 0; padding-right: 1.1rem; }
+.bgm-tt, .bgm-ts { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bgm-tt { font-size: .8rem; line-height: 1.4; }
+.bgm-ts { font-size: .66rem; color: #8a867c; line-height: 1.4; min-height: 1em; }
+.bgm-ts.empty { opacity: .35; }
+.bgm-ts:empty::before { content: "부제"; opacity: .35; }
+.bgm-list:not(.owner) .bgm-ts:empty::before { content: none; }
+.bgm-list.owner .bgm-tt, .bgm-list.owner .bgm-ts { cursor: text; }
+.bgm-list.owner .bgm-row { cursor: default; }
+.bgm-edit {
+  display: block; width: 100%; padding: .1rem .3rem; border: 0; border-bottom: 1px solid rgba(23, 22, 26, .3); border-radius: 0;
+  background: rgba(255, 255, 255, .7); font: inherit; font-size: .78rem; color: #17161a; user-select: text; -webkit-user-select: text;
+}
+.bgm-edit:focus { outline: 0; background: #fff; }
+
+/* 오너: 끌어서 순서 바꾸기, 지우기 (마우스를 올렸을 때만 보인다) */
+.bgm-grip {
+  position: absolute; left: -11px; top: 50%; width: 8px; height: 14px; margin-top: -7px; cursor: grab; touch-action: none; opacity: 0; transition: opacity .12s;
+  background: radial-gradient(circle, #8a867c 1.1px, transparent 1.4px) 0 0 / 4px 4.7px;
+}
+.bgm-del {
+  position: absolute; right: .1rem; top: 50%; width: 18px; height: 18px; margin-top: -9px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(23, 22, 26, .08); color: #17161a; font-size: .8rem; line-height: 1; opacity: 0; transition: opacity .12s;
+}
+.bgm-del:hover { background: #17161a; color: var(--paper, #ece9e2); }
+.bgm-row:hover .bgm-grip, .bgm-row:hover .bgm-del, .bgm-row:focus-within .bgm-grip, .bgm-row:focus-within .bgm-del { opacity: 1; }
+.bgm-row.drag { background: rgba(23, 22, 26, .08); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .5); }
+.bgm-row.drag .bgm-grip { cursor: grabbing; opacity: 1; }
+@media (hover: none) { .bgm-grip, .bgm-del { opacity: .55; } }
+
+.bgm-add {
+  display: block; width: 100%; margin-top: .55rem; padding: .4rem .5rem; border: 0; border-bottom: 1px solid rgba(23, 22, 26, .16); border-radius: 0;
+  background: rgba(255, 255, 255, .55); font: inherit; font-size: .74rem; color: #17161a; resize: none; user-select: text; -webkit-user-select: text;
+}
+.bgm-add:focus { outline: 0; background: #fff; border-bottom-color: #17161a; }
+.bgm-hint { margin: .4rem .2rem .2rem; font-size: .72rem; color: #77736a; line-height: 1.6; }
+
+@media (max-width: 640px) {
+  .bgm { left: 8px; right: 8px; bottom: 8px; width: auto; }
+  .bgm-list { max-height: 34vh; }
+  body.has-bgm { padding-bottom: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bgm.playing .bgm-eq i { animation: none; height: 7px; }
+}

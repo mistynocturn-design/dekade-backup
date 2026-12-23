@@ -1,0 +1,17 @@
+/* Archive 말풍선: 테두리 없는 메모지. 왼쪽은 흰 메모지 + 쥐색 글씨, 오른쪽은 빛바랜 크라프트지 + 진갈색 글씨. 그림자는 아주 얕게. */
+.chat-line .chat-bubble {
+  border: 0; border-radius: 2px; font-weight: 400;
+  padding: 12px 16px 13px;
+}
+.chat-line.left .chat-bubble {
+  background: #ffffff; color: #5d6168;
+  box-shadow: 0 1px 2px rgba(40, 30, 20, .14);
+}
+.chat-line.right .chat-bubble {
+  background: #e3d3b6; color: #4a2f1c;
+  box-shadow: 0 1px 2px rgba(60, 40, 15, .18);
+}
+.ce-wrap .chat-bubble.clickable:hover { filter: brightness(.97); background-color: inherit; }
+.chat-line.left .ce-wrap .chat-bubble.clickable:hover { background: #ffffff; }
+.chat-line.right .ce-wrap .chat-bubble.clickable:hover { background: #e3d3b6; }
+.chat-line.drop .chat-bubble { filter: brightness(.95); }

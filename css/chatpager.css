@@ -1,0 +1,25 @@
+/* Archive 대화 페이지 이동: 이전  1 / 2 / 3  다음 */
+.chat-paged { max-width: 720px; margin: 0 auto; }
+.chat-paged .chat-view { margin-bottom: 0; }
+.chat-pager {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem 1.1rem;
+  margin: 1.1rem 0; font-family: var(--f-ui); font-size: 13px; color: #55534d;
+}
+.chat-pager.bottom { margin: 1.8rem 0 1rem; }
+.cp-nums { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .3rem .55rem; }
+.cp-sep { color: #9a968b; font-family: var(--type); }
+.cp-step, .cp-num {
+  border: 0; background: none; padding: .2rem .45rem; font: inherit; color: #1a1a1a; cursor: pointer; border-radius: 3px;
+}
+.cp-step:hover:not(:disabled), .cp-num:hover:not(.cur) { background: #00000012; }
+.cp-step:disabled { color: #aaa69b; cursor: default; }
+.cp-num.cur {
+  display: inline-block; padding: .2rem .65rem; background: #1a1a1a; color: #ece9e2; font-family: var(--type);
+  letter-spacing: .06em; cursor: default; border-radius: 3px;
+}
+@media (max-width: 560px) {
+  .chat-pager { font-size: 12.5px; gap: .2rem .3rem; flex-wrap: nowrap; }
+  .cp-nums { gap: .1rem .25rem; flex-wrap: nowrap; }
+  .cp-step, .cp-num { padding: .2rem .3rem; }
+  .cp-num.cur { padding: .2rem .5rem; }
+}

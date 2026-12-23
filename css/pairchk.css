@@ -1,0 +1,57 @@
+/* Pair/Check: 종류·상태 태그, 필터 칸, 보기 위쪽 정보 줄. 칸 주위의 검은 테두리는 쓰지 않는다. */
+
+.ck-stamp {
+  display: inline-flex; align-items: center; vertical-align: middle;
+  font-family: var(--type); font-size: .6rem; line-height: 1; letter-spacing: .16em;
+  padding: .24rem .4rem .1rem .52rem; margin-right: .4rem;
+}
+.ck-stamp.solo { background: var(--ink); color: var(--paper); }
+.ck-stamp.pair { background: #8f2f27; color: #f3f1ea; }
+.ck-stamp.tpl { background: #5b574f; color: #f3f1ea; letter-spacing: .08em; font-family: var(--f-ui); font-weight: 700; font-size: .58rem; padding: .2rem .45rem .18rem; }
+.ck-stamp.todo {
+  color: var(--ink);
+  background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(14, 14, 14, .24) 3px 4px);
+}
+.ck-stamp.done { color: #6b675e; background: rgba(14, 14, 14, .09); }
+.row.active .ck-stamp.solo { background: var(--paper); color: var(--ink); }
+.row.active .ck-stamp.tpl { background: #d8d4c9; color: var(--ink); }
+.row.active .ck-stamp.todo { color: var(--paper); background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(243, 241, 234, .4) 3px 4px); }
+.row.active .ck-stamp.done { color: #d8d4c9; background: rgba(243, 241, 234, .16); }
+
+.ck-rows .row .ck-badges { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .25rem 0; text-align: right; }
+.ck-rows .row .ck-badges .ck-stamp { margin: 0 0 0 .4rem; }
+.ck-rows .row.ck-todo .ttl { color: #5d5a52; }
+.ck-rows .row.ck-todo.active .ttl { color: inherit; }
+
+.ck-fbar { margin: 0 0 .8rem; }
+.ck-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem .8rem; flex-wrap: wrap; font-family: var(--f-ui); font-size: .72rem; color: var(--mute); }
+.ck-fbar button.ck-fbtn { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem 0; margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: Paperlogy, var(--f-ui); font-size: .72rem; color: #a29e94; cursor: pointer; }
+.ck-fbar button.ck-fbtn:hover, .ck-fbar button.ck-fbtn:focus-visible, .ck-fbar button.ck-fbtn[aria-expanded="true"] { color: var(--ink); background: none; outline: 0; }
+.ck-fbar button.ck-fbtn.on { color: var(--ink); font-weight: 700; }
+.ck-ico { display: inline-flex; line-height: 0; }
+.ck-sum { flex: 1 1 auto; margin-right: auto; padding-left: .2rem; font-size: .72rem; font-weight: 700; color: var(--ink); }
+.ck-sort { margin-left: auto; }
+.ck-sort .sort { display: inline-flex; }
+
+.ck-pop { margin: .6rem 0 0; padding: .9rem 1rem .8rem; background: rgba(14, 14, 14, .05); }
+.ck-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.4rem; }
+.ck-col h4 { margin: 0 0 .5rem; padding: 0 0 .4rem; border-bottom: 1px solid var(--hair); font-family: Paperlogy, var(--f-ui); font-size: .72rem; font-weight: 700; letter-spacing: .02em; color: var(--ink); }
+.ck-fbar button.ck-opt { display: flex; align-items: center; gap: .5rem; width: 100%; margin: 0; padding: .32rem 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; font-family: Paperlogy, var(--f-ui); font-size: .82rem; color: #8b877d; cursor: pointer; }
+.ck-fbar button.ck-opt:hover, .ck-fbar button.ck-opt:focus-visible { color: var(--ink); background: none; outline: 0; }
+.ck-fbar button.ck-opt.on { color: var(--ink); font-weight: 700; }
+.ck-opt .x { font-weight: 500; font-size: .9rem; line-height: 1; }
+.ck-fbar button.ck-clear { margin: .6rem 0 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: Paperlogy, var(--f-ui); font-size: .72rem; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ck-fbar button.ck-clear:hover { color: var(--ink); background: none; }
+
+.ck-info { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 0; margin: .9rem 0 .4rem; font-family: var(--f-ui); font-size: .84rem; color: #3a3833; }
+.ck-info .ck-stamp { margin-right: .55rem; }
+.ck-by a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ck-note { margin: .2rem 0 .8rem; font-family: var(--f-ui); font-size: .78rem; color: var(--mute); }
+.ck-src { margin: .9rem 0 1.1rem; }
+.ck-figs { margin-top: .4rem; }
+.ck-figs .w-fig img { cursor: zoom-in; }
+
+.ck-set label { display: block; }
+.ck-h { margin: 1.4rem 0 .3rem; font-family: var(--f-ui); font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
+.ck-memo-l { display: block; margin: 1.2rem 0 0; font-family: var(--f-ui); font-size: .8rem; font-weight: 700; }
+.ck-memo { display: block; width: 100%; margin-top: .3rem; padding: .55rem .65rem; background: #fbfaf6; border: 1px solid var(--hair); border-radius: 3px; font-family: var(--f-ui); font-size: .86rem; color: #1a1a1a; color-scheme: light; resize: vertical; }

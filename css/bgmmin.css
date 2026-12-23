@@ -1,0 +1,22 @@
+/* BGM 리모컨 최소화 */
+.bgm-minbtn {
+  flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #17161a;
+  display: grid; place-items: center; opacity: .55; transition: background .15s, opacity .15s;
+}
+.bgm-minbtn:hover { background: rgba(23, 22, 26, .08); opacity: 1; }
+.bgm-minbtn svg { width: 16px; height: 16px; }
+.bgm-chip { display: none; }
+.bgm.mini { width: auto !important; left: auto !important; right: 18px; }
+.bgm.mini .bgm-card { display: none !important; }
+.bgm.mini .bgm-chip {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; color: #17161a;
+  background-color: var(--paper, #ece9e2); background-image: var(--noise-paper);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 22px -8px rgba(0, 0, 0, .6); transition: transform .12s;
+}
+.bgm.mini .bgm-chip:hover { transform: scale(1.06); }
+.bgm.mini .bgm-chip svg { width: 17px; height: 17px; }
+.bgm.mini .bgm-chip .bgm-eq { height: 7px; }
+@media (max-width: 640px) {
+  .bgm.mini { right: 10px; bottom: 10px; }
+}

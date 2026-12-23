@@ -1,0 +1,71 @@
+/* 인트로(맨 처음 화면): 대문 사진 + 두 사람의 이름 카드 + 디데이. 칸 주위의 검은 테두리는 쓰지 않는다. */
+/* 주의: #spread 에도 "intro" 클래스가 붙으므로, 인트로 본문은 .page-right > .intro 로만 고른다. */
+.page-right > .intro { --soft: #8d897f; max-width: 980px; margin: 0 auto; }
+
+/* 클립으로 끼운 사진 */
+.intro-top { padding: 42px 0 0; }
+.intro-frame {
+  position: relative; margin: 0; padding: 10px; background: #fbfaf7; border-radius: 2px; transform: rotate(-.6deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 16px 30px -16px rgba(0, 0, 0, .5);
+}
+.intro-hero { position: relative; aspect-ratio: 32 / 17; overflow: hidden; background: var(--paper-shade); }
+.intro-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro-shade { position: absolute; inset: 0; pointer-events: none; }
+.intro-clip {
+  position: absolute; z-index: 3; top: -42px; left: 12%; width: 36px; height: auto; transform: rotate(6deg);
+  filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, .28)) drop-shadow(0 6px 8px rgba(0, 0, 0, .18)); pointer-events: none;
+}
+
+/* 대문 글자: --ts(큰 제목), --ss(나머지) 배율은 오너가 정한다 */
+.intro-copy { --ts: .7; --ss: 1; position: absolute; max-width: min(620px, 74%); padding: clamp(1rem, 3.4vw, 2.6rem); color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+.intro-copy.pos-br { right: 0; bottom: 0; text-align: right; }
+.intro-copy.pos-bl { left: 0; bottom: 0; text-align: left; }
+.intro-copy.pos-tr { right: 0; top: 0; text-align: right; }
+.intro-copy.pos-tl { left: 0; top: 0; text-align: left; }
+.intro-copy.pos-c { left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; width: 90%; max-width: 90%; }
+.intro-copy p { margin: 0 0 .4rem; font-family: var(--f-ui); font-size: calc(.62rem * var(--ss)); font-weight: 800; letter-spacing: .18em; }
+.intro-copy h1 { margin: 0 0 .6rem; font-family: var(--f-ui); font-weight: 700; font-size: calc(clamp(2rem, 6vw, 4.6rem) * var(--ts)); letter-spacing: -.04em; line-height: 1.05; }
+.intro-copy strong { display: block; font-family: var(--f-ui); font-weight: 500; font-size: calc(clamp(.64rem, 1.5vw, .92rem) * var(--ss)); letter-spacing: .035em; }
+.intro-copy small { display: block; margin-top: .5rem; font-family: var(--f-ui); font-size: calc(.58rem * var(--ss)); letter-spacing: .14em; opacity: .9; }
+
+/* 두 사람의 이름 카드: 기울이지 않고, 테두리 없이, 움직이지 않고 (마우스를 올리면 그림자만 짙어진다) */
+.intro-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.intro-card {
+  display: block; padding: 1.25rem 1.4rem 1.3rem; background: #fbfaf7; border-radius: 2px; text-decoration: none; color: inherit;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 8px 18px -12px rgba(0, 0, 0, .35); transition: box-shadow .2s, background .2s;
+}
+.intro-card:hover, .intro-card:focus-visible { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .1), 0 12px 24px -12px rgba(0, 0, 0, .5); outline: 0; }
+.intro-card strong { display: block; font-family: var(--type); font-weight: 400; font-size: clamp(1.05rem, 2.2vw, 1.3rem); letter-spacing: .06em; line-height: 1.35; }
+.intro-card span { display: block; margin-top: .45rem; font-family: var(--serif); font-size: .86rem; line-height: 1.6; color: var(--mute); word-break: keep-all; }
+
+/* 디데이 */
+.intro-dday { margin: 2.6rem 0 .6rem; text-align: center; }
+.intro-dday-n { font-family: var(--type); font-size: clamp(2.6rem, 8vw, 4.4rem); letter-spacing: .08em; line-height: 1.1; }
+.intro-dday-s { margin-top: .5rem; font-family: var(--type); font-size: .8rem; letter-spacing: .32em; color: var(--mute); }
+
+/* 오너: 대문 꾸미기 */
+.intro-ownerbar { display: flex; justify-content: flex-end; }
+.intro-edit { margin: .8rem 0 0; padding: 1rem 1.2rem 1.1rem; background: rgba(14, 14, 14, .045); border-radius: 3px; }
+.ie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .1rem 1.6rem; }
+.ie-row { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: .6rem; align-items: center; padding: .38rem 0; font-family: var(--f-ui); font-size: .78rem; letter-spacing: 0; }
+.ie-row > span { color: var(--mute); }
+.ie-row > div { display: flex; align-items: center; gap: .6rem; min-width: 0; flex-wrap: wrap; }
+.ie-row em { font-style: normal; min-width: 2.6rem; text-align: right; font-size: .72rem; color: var(--mute); }
+.ie-row input[type="range"] { flex: 1; min-width: 0; accent-color: #111; }
+.ie-row input[type="color"] { width: 2.4rem; height: 1.6rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.ie-row input[type="checkbox"] { accent-color: #111; width: 1rem; height: 1rem; }
+.intro-edit .ie {
+  width: 100%; padding: .32rem .45rem; background: rgba(255, 255, 255, .75); border: 0; border-bottom: 1px solid var(--hair, rgba(14, 14, 14, .16));
+  border-radius: 0; font: inherit; color: var(--ink);
+}
+.intro-edit .ie:focus { outline: 0; background: #fff; border-bottom-color: var(--ink); }
+.ie-hint { font-family: var(--f-ui); font-size: .68rem; letter-spacing: 0; color: var(--soft, #8d897f); }
+.intro-edit-actions { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: .9rem; }
+
+@media (max-width: 840px) {
+  /* 좁은 화면에서는 인트로가 곧 첫 화면이다. 분류는 위쪽 메뉴로 고른다. */
+  .spread.intro .page-left { display: none; }
+  .intro-pair { grid-template-columns: 1fr; }
+  .intro-copy { max-width: 84%; }
+  .intro-clip { width: 30px; top: -36px; }
+}

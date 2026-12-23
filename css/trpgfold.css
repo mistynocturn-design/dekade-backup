@@ -1,0 +1,12 @@
+/* TRPG 도구줄 접기: 접으면 [목록으로 · 제목 · ♪ · ▼ 도구] 한 줄만 남는다. */
+.tv-fold { flex: none; font-size: .74rem; white-space: nowrap; }
+.tv-fold-mini { flex: none; width: 2rem; padding: 0; justify-content: center; font-size: .9rem; }
+.tv-fold-mini[hidden] { display: none; }
+.tv-fold-mini.on { background: #3a3a3a; color: #ece9e2; }
+.tv-tools.folded .tv-trow { display: none; }
+.tv-tools.folded { flex-wrap: nowrap; gap: .5rem; padding-top: .4rem; padding-bottom: .4rem; }
+.tv-tools.folded .tv-ttl { min-width: 0; }
+.tv-tools.folded .btn.back { flex: none; white-space: nowrap; }
+@media (max-width: 720px) {
+  .tv-tools.folded { padding-left: .6rem; padding-right: .6rem; }
+}

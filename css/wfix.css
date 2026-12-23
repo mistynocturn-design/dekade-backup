@@ -1,0 +1,10 @@
+/* Writings 보정: 시리즈 줄 번호 + 펼침 화살표, 이전/다음 단추 정렬 (writings.css 뒤에 불러온다) */
+.w-group .no { flex-direction: row; align-items: center; gap: .5rem; }
+.w-group .no::after { content: none; }
+.w-gtag, .w-seriestag b, .w-s { display: none; }
+
+/* 위·아래 이동 막대: 같은 높이·같은 줄 간격으로 맞춘다 */
+.w-nav { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.w-nav .btn { box-sizing: border-box; height: 2.3rem; margin: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; white-space: nowrap; }
+.w-nav .back { margin-right: auto; }
+.w-nav .count { margin-left: .4rem; }
