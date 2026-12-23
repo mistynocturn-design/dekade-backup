@@ -108,7 +108,7 @@ const queries = {
 
   "site:settings": async () => {
     const { settings } = await load();
-    return { home: settings.home || null, bgm: settings.bgm || null, categories: settings.categories || null, worldhub: settings.worldhub || null };
+    return { home: settings.home || null, bgm: settings.bgm || null, categories: settings.categories || null, worldhub: settings.worldhub || null, mediamap: settings.mediamap || null };
   },
 
   "rp:stats": async () => {
