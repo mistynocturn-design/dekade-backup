@@ -1,5 +1,7 @@
 import { createNaru } from "https://sdk.naru.pub/sdk/1.2.0/naru.js";
 import { h, pad, imgUrl, setImageBase, getImageBase, renderMarkdown, parseFields, tagList } from "./util.js";
+import { setMediaMap } from "./mediamap.js";
+import { openMediaSave } from "./mediasave.js";
 import { parseData, renderCharacter, buildCharacterEditView } from "./characters.js";
 import { CHAT_DEFAULT, parseChat, renderChatView, buildChatEditor, chatToMarkdown } from "./chat.js";
 import { galleryImages, stripBodyImages, renderGalleryPhotos, buildGalleryEditor, lockIcon } from "./gallery.js";
@@ -60,7 +62,7 @@ const state = {
   lists: {},
   pw: {},
   opened: false,
-  site: { home: null, bgm: null, categories: null, worldhub: null },
+  site: { home: null, bgm: null, categories: null, worldhub: null, mediamap: null },
   cat: {},
 };
 let bgm = null;
@@ -223,7 +225,8 @@ async function refreshCounts() {
 async function refreshSite() {
   try {
     const s = await q("site:settings");
-    state.site = { home: s.home || null, bgm: s.bgm || null, categories: s.categories || null, worldhub: s.worldhub || null };
+    state.site = { home: s.home || null, bgm: s.bgm || null, categories: s.categories || null, worldhub: s.worldhub || null, mediamap: s.mediamap || null };
+    setMediaMap(state.site.mediamap);
   } catch { /* 기본값을 쓴다 */ }
 }
 
@@ -231,6 +234,7 @@ async function refreshSite() {
 async function saveSite(key, value) {
   await m("site:saveSetting", { key, value });
   state.site[key] = JSON.parse(value);
+  if (key === "mediamap") setMediaMap(state.site.mediamap);
 }
 
 async function loadList(section) {
@@ -1345,6 +1349,25 @@ function openBackupDialog() {
     try { rp = await rpBackupFetch((n) => { msg.textContent = `역극 글 읽는 중… ${n}개`; }); } catch { /* 역극 글 없이도 문서 백업은 계속한다 */ }
     download(`dkade-backup-${stamp()}.json`, JSON.stringify({ app: "dkade", version: 1, exportedAt: new Date().toISOString(), imageBase: getImageBase(), settings, rows, rpBoard: rp.board, rpPosts: rp.posts }, null, 1), "application/json");
     msg.textContent = `${rows.length}개 문서와 역극 글 ${rp.posts.length}개, 대문·재생목록·카테고리 설정을 백업 파일로 저장했습니다.`;
+    await offerMedia({ rows, settings, rpPosts: rp.posts, rpBoard: rp.board }, true);
+  });
+  // 나루 서버에만 있는 미디어(이미지·GIF·음악·영상)를 깃헙 media 폴더에도 저장할지 정하는 창
+  const offerMedia = async (sources, onlyIfNew) => {
+    const opened = await openMediaSave({
+      sources, cfg: state.site.mediamap, onlyIfNew,
+      save: (text) => saveSite("mediamap", text), toast, openDialog,
+      secLabel: (s) => SEC[s]?.label || s,
+    });
+    if (!opened && onlyIfNew) msg.textContent += " 새로 정할 나루 미디어는 없어요.";
+  };
+  const mediaOnly = () => run(async () => {
+    const rows = await fetchAllRows((n) => { msg.textContent = `읽는 중… ${n}개`; });
+    let settings = null;
+    try { settings = await q("site:exportSettings"); } catch { /* 설정 없이 계속한다 */ }
+    let rp = { board: null, posts: [] };
+    try { rp = await rpBackupFetch(); } catch { /* 역극 없이 계속한다 */ }
+    msg.textContent = "";
+    await offerMedia({ rows, settings, rpPosts: rp.posts, rpBoard: rp.board }, false);
   });
   const exportMd = () => run(async () => {
     const rows = await fetchAllRows((n) => { msg.textContent = `읽는 중… ${n}개`; });
@@ -1386,6 +1409,7 @@ function openBackupDialog() {
     h("div", { class: "stack" },
       h("button", { class: "btn", type: "button", onclick: exportJson }, "전체 백업 (.json) — 복원용"),
       h("button", { class: "btn ghost", type: "button", onclick: exportMd }, "읽기용 텍스트 (.md)"),
+      h("button", { class: "btn ghost", type: "button", onclick: mediaOnly }, "미디어 보관 (나루 파일 → 깃헙)"),
       h("button", { class: "btn ghost", type: "button", onclick: () => file.click() }, "백업 파일에서 복원")),
     h("p", { style: "margin-top:1rem;font-size:.76rem" }, "※ .json 백업에는 비밀번호 공개 문서의 열람 비밀번호 해시가 들어 있으니 다른 사람에게 보내지 마세요. 이미지 파일은 포함되지 않으므로 원본은 따로 보관해 주세요."),
     file, msg);

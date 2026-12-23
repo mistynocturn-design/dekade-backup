@@ -1,0 +1,4 @@
+/* 글 맨 아래 '뒤로 가기' 줄 (js/bottomback.js) */
+.bb-bar { display: flex; justify-content: flex-start; margin: 2.2rem 0 .6rem; }
+.tv .bb-bar { margin: 0; padding: 1.2rem 1.2rem 1.6rem; }
+.rp-view .bb-bar { margin: 1.2rem 0 .6rem; }

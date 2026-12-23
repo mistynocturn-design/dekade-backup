@@ -31,6 +31,11 @@ export const MEDIA_REPO = { owner: "mistynocturn-design", repo: "dekade-backup",
 export const MEDIA_BASE = `https://${MEDIA_REPO.owner}.github.io/${MEDIA_REPO.repo}/`;
 export const mediaUrl = (path) => MEDIA_BASE + String(path).split("/").map(encodeURIComponent).join("/");
 
+// 나루 서버에 올라간 미디어(https://media.naru.pub/…) 중 깃헙 media/ 폴더에도 옮겨 둔 것은, 사이트 설정(mediamap)의 대응표를 보고 깃헙 쪽 주소를 쓴다.
+// 대응표에는 깃헙에 올라온 것이 확인된 파일만 들어간다. (js/mediasave.js)
+import { mapMedia } from "./mediamap.js";
+export { setMediaMap, mapMedia } from "./mediamap.js";
+
 // 예전 '이미지 기준 주소' 설정은 더 이상 쓰지 않는다. (옛 사이트에 기대지 않고 media/ 만 쓴다.)
 // 설정 화면과 서버가 값을 넘겨 줘도 무시한다.
 export function setImageBase() { /* 사용 안 함 */ }
@@ -39,7 +44,7 @@ export const getImageBase = () => "";
 export function imgUrl(u) {
   const s = safeUrl(u);
   if (!s) return "";
-  if (/^https?:\/\//.test(s) || s.startsWith("/")) return s;
+  if (/^https?:\/\//.test(s) || s.startsWith("/")) return mapMedia(s);
   const rel = s.replace(/^\.\//, "");
   // media/… 만 인정한다. 그 밖의 짧은 경로(옛 assets/… 등)는 이미지 없음으로 본다.
   return rel.startsWith("media/") ? mediaUrl(rel) : "";

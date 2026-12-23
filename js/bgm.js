@@ -4,6 +4,7 @@
 // 다른 페이지가 자기 리모컨을 쓰고 싶을 때는 setVisible(false)로 이 리모컨을 숨긴다.
 import { createNaru } from "https://sdk.naru.pub/sdk/1.2.0/naru.js";
 import { h, mediaUrl, safeUrl } from "./util.js";
+import { mapMedia } from "./mediamap.js";
 import { uploadMedia, isMediaRef, fileTitle } from "./upload.js";
 
 const naru = createNaru({ site: "mistynocturn" });
@@ -39,7 +40,7 @@ const ID_RE = /^[\w-]{11}$/;
 const AUDIO_RE = /\.(mp3|m4a|ogg|wav|flac|aac)$/i;
 
 // 곡 주소: media/… 경로는 깃헙 주소로, https 주소는 그대로.
-const srcUrl = (t) => (t.src.startsWith("media/") ? mediaUrl(t.src) : t.src);
+const srcUrl = (t) => (t.src.startsWith("media/") ? mediaUrl(t.src) : mapMedia(t.src));
 
 let apiPromise = null;
 const loadApi = () => (apiPromise ||= new Promise((res, rej) => {
