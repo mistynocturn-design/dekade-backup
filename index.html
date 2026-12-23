@@ -1,1 +1,97 @@
-<p>backup</p>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="color-scheme" content="dark">
+  <title>DKade · Archive (읽기 전용 백업)</title>
+  <!-- 읽기 전용 백업 사이트: 나루 SDK 주소를 shim/naru-static.js 로 바꿔서, 서버 없이 data/backup.json 을 읽어 똑같이 보여 준다. (반드시 다른 모듈보다 먼저) -->
+  <script type="importmap">
+    { "imports": { "https://sdk.naru.pub/sdk/1.2.0/naru.js": "./shim/naru-static.js" } }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Nanum+Myeongjo:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/edit.css">
+  <link rel="stylesheet" href="css/char.css">
+  <link rel="stylesheet" href="css/intro.css?v=2">
+  <link rel="stylesheet" href="css/bgm.css">
+  <link rel="stylesheet" href="css/lists.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/tweaks.css">
+  <link rel="stylesheet" href="css/stamps.css">
+  <link rel="stylesheet" href="css/chat.css?v=2">
+  <link rel="stylesheet" href="css/bgmmin.css?v=2">
+  <link rel="stylesheet" href="css/cover.css?v=2">
+  <link rel="stylesheet" href="css/gallery.css?v=1">
+  <link rel="stylesheet" href="css/writings.css?v=2">
+  <link rel="stylesheet" href="css/writings-tweaks.css?v=1">
+  <link rel="stylesheet" href="css/wfix.css?v=1">
+  <link rel="stylesheet" href="css/buttons.css?v=7">
+  <link rel="stylesheet" href="css/trpg.css?v=1">
+  <link rel="stylesheet" href="css/trpgedit.css?v=1">
+  <link rel="stylesheet" href="css/trpgseries.css?v=2">
+  <link rel="stylesheet" href="css/trpgfont.css?v=2">
+  <link rel="stylesheet" href="css/chatmemo.css?v=1">
+  <link rel="stylesheet" href="css/trpgfold.css?v=1">
+  <link rel="stylesheet" href="css/roleplay.css?v=2">
+  <link rel="stylesheet" href="css/paper.css?v=4">
+  <link rel="stylesheet" href="css/pairchk.css?v=1">
+  <link rel="stylesheet" href="css/world.css?v=1">
+  <link rel="stylesheet" href="css/gap.css?v=1">
+  <link rel="stylesheet" href="css/world2.css?v=1">
+  <style>
+    .modal .card.pw-paper, .gate.pw-paper { overflow: visible !important; max-height: none !important; }
+    .gate.pw-paper .stamp { top: 16px !important; bottom: auto !important; right: 40px !important; }
+    .ck-cnt { display: flex; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+    .ck-set .ck-approx { display: inline-flex; align-items: center; gap: .35rem; padding-bottom: .5rem; font-size: .8rem; }
+    .rp-reopen { text-align: right; padding: .2rem 0; }
+    .rp-feed { gap: 4px !important; }
+    .rp-day { margin: 8px 0 2px !important; }
+    .rp-narr { margin: 2px auto !important; }
+    .rp-meta { margin-top: 1px !important; }
+    .rp-name { margin-bottom: 2px !important; }
+    /* 읽기 전용 백업: 오너 접속·글쓰기 도구는 숨긴다 */
+    #owner-tools, .rp-tray, .rp-new, .owner-actions { display: none !important; }
+  </style>
+</head>
+<body>
+  <main id="stage">
+    <!-- 닫힌 표지 -->
+    <section class="cover leather stitched" id="cover" aria-label="DKade 파일 표지">
+      <div class="band" aria-hidden="true"></div>
+      <div class="label"><b>CASE FILE</b>D. SCHWARTZ<br>× K. FELTROOF<br>No. 0001</div>
+      <div class="emboss" id="emboss"><span>DKADE</span></div>
+      <p class="names"><span>Dietrich Schwartz</span><span class="x">×</span><span>Katia Feltroof</span></p>
+      <button class="open-btn" id="open-btn" type="button">OPEN FILE</button>
+      <p class="hint">ARCHIVE · SINCE 2026</p>
+    </section>
+
+    <!-- 펼친 파일 -->
+    <section class="folder leather stitched" id="folder" hidden>
+      <header class="topbar">
+        <a class="brand" href="#/">DKADE<small>ARCHIVE</small></a>
+        <span class="spacer"></span>
+        <span id="owner-tools" class="owner-tools" style="display:contents"></span>
+        <button class="tool" id="close-btn" type="button">CLOSE FILE</button>
+      </header>
+      <nav class="tabs" id="tabs" aria-label="분류"></nav>
+      <div class="spread" id="spread">
+        <div class="page page-left" id="left"></div>
+        <div class="page page-right is-welcome" id="right"></div>
+      </div>
+    </section>
+  </main>
+  <div id="overlay"></div>
+  <script type="module" src="js/fonts.js"></script>
+  <script type="module" src="js/scroll.js"></script>
+  <script type="module" src="js/mobile.js"></script>
+  <script type="module" src="js/imgsource.js?v=1"></script>
+  <script type="module" src="js/app.js?v=15"></script>
+  <script type="module" src="js/bgmmin.js?v=1"></script>
+  <script type="module" src="js/trpgfold.js?v=1"></script>
+  <script type="module" src="js/paperpw.js?v=4"></script>
+</body>
+</html>

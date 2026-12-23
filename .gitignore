@@ -1,0 +1,4 @@
+# 나루에서 받은 원본 백업(.json)에는 열람 비밀번호 해시가 들어 있어요. 올리는 파일은 launch.ps1 이 정리한 data/backup.json 하나뿐입니다.
+dkade-backup-*.json
+dkade-readable-*.md
+*.zip
